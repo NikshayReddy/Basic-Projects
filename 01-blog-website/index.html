@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechBlog - Latest in Technology</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen"></div>
+    <div class="loading-content">
+        <div class="loading-logo">📚 TechBlog</div>
+        <div class="loading-spinner"></div>
+        <p>Loading amazing content...</p>
+    </div>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h1 class="logo">
+                    <i class="fas fa-blog"></i>
+                    TechBlog
+                </h1>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#posts" class="nav-link"><i class="fas fa-newspaper"></i> Posts</a></li>
+                    <li><a href="#categories" class="nav-link"><i class="fas fa-tags"></i> Categories</a></li>
+                    <li><a href="#about" class="nav-link"><i class="fas fa-info-circle"></i> About</a></li>
+                </ul>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search posts...">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Welcome to TechBlog</h2>
+                    <p>Discover the latest trends in technology and innovation</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalPosts">15</span>
+                            <span class="stat-label">Articles</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalReaders">2.5K</span>
+                            <span class="stat-label">Readers</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalCategories">8</span>
+                            <span class="stat-label">Categories</span>
+                        </div>
+                    </div>
+                    <button class="cta-button"
+                        onclick="document.getElementById('posts').scrollIntoView({behavior: 'smooth'})">
+                        <i class="fas fa-arrow-down"></i> Explore Articles
+                    </button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&h=400&fit=crop"
+                        alt="Technology">
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories" class="categories-section">
+            <div class="container">
+                <h2>Browse by Category</h2>
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Categories will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Posts -->
+        <section class="featured-section">
+            <div class="container">
+                <h2><i class="fas fa-star"></i> Featured Posts</h2>
+                <div class="featured-posts" id="featuredPosts">
+                    <!-- Featured posts will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <section id="posts" class="posts-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Latest Posts</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" id="gridViewBtn"><i class="fas fa-th"></i></button>
+                        <button class="view-btn" id="listViewBtn"><i class="fas fa-list"></i></button>
+                    </div>
+                </div>
+                <div class="posts-grid" id="postsGrid">
+                    <!-- Posts will be dynamically loaded here -->
+                </div>
+                <button class="load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Posts
+                </button>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="newsletter-section">
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2><i class="fas fa-envelope"></i> Stay Updated</h2>
+                    <p>Subscribe to our newsletter and never miss the latest tech insights!</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        </div>
+
+        <!-- Post Detail Modal -->
+        <div id="postModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Article Details</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div id="postDetail"></div>
+                    <div class="post-actions">
+                        <button class="action-btn like-btn" id="likeBtn">
+                            <i class="fas fa-heart"></i> <span id="likeCount">0</span>
+                        </button>
+                        <button class="action-btn share-btn" id="shareBtn">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                        <button class="action-btn bookmark-btn" id="bookmarkBtn">
+                            <i class="fas fa-bookmark"></i> Save
+                        </button>
+                    </div>
+                    <div class="comments-section">
+                        <h3><i class="fas fa-comments"></i> Comments (<span id="commentsCount">0</span>)</h3>
+                        <div id="commentsList"></div>
+                        <form id="commentForm" class="comment-form">
+                            <div class="form-group">
+                                <input type="text" id="commenterName" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="commentText" placeholder="Share your thoughts..." required></textarea>
+                            </div>
+                            <button type="submit" class="submit-comment-btn">
+                                <i class="fas fa-paper-plane"></i> Post Comment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-blog"></i> TechBlog</h3>
+                    <p>Your go-to source for the latest in technology, innovation, and digital trends.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-btn"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#posts">Articles</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Web Development</a></li>
+                        <li><a href="#">AI & Machine Learning</a></li>
+                        <li><a href="#">Cybersecurity</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p><i class="fas fa-envelope"></i> info@techblog.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                    <p><i class="fas fa-map-marker-alt"></i> San Francisco, CA</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 TechBlog. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of
+                        Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>""

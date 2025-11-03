@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz - Test Your Knowledge</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="quiz-container">
+        <!-- Quiz Header -->
+        <header class="quiz-header">
+            <h1>🧠 Interactive Quiz</h1>
+            <div class="quiz-info">
+                <div class="info-item">
+                    <span class="label">Question:</span>
+                    <span id="questionNumber">1</span> / <span id="totalQuestions">10</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Time:</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">Score:</span>
+                    <span id="currentScore">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="screen">
+            <div class="welcome-content">
+                <h2>Welcome to the Interactive Quiz!</h2>
+                <div class="quiz-description">
+                    <p>Test your knowledge with our comprehensive quiz covering various topics including:</p>
+                    <ul>
+                        <li>🌍 General Knowledge</li>
+                        <li>🔬 Science & Technology</li>
+                        <li>📚 History & Culture</li>
+                        <li>🎨 Arts & Literature</li>
+                        <li>⚽ Sports & Entertainment</li>
+                    </ul>
+                </div>
+                <div class="quiz-rules">
+                    <h3>Quiz Rules:</h3>
+                    <ul>
+                        <li>10 multiple-choice questions</li>
+                        <li>No time limit per question</li>
+                        <li>Each correct answer = 10 points</li>
+                        <li>You can review your answers at the end</li>
+                    </ul>
+                </div>
+                <div class="difficulty-selection">
+                    <h3>Select Difficulty:</h3>
+                    <div class="difficulty-buttons">
+                        <button class="difficulty-btn active" data-difficulty="easy">
+                            <span class="difficulty-icon">😊</span>
+                            <span>Easy</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="medium">
+                            <span class="difficulty-icon">🤔</span>
+                            <span>Medium</span>
+                        </button>
+                        <button class="difficulty-btn" data-difficulty="hard">
+                            <span class="difficulty-icon">😰</span>
+                            <span>Hard</span>
+                        </button>
+                    </div>
+                </div>
+                <button id="startQuizBtn" class="start-btn">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen hidden">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            
+            <div class="question-container">
+                <div class="question-header">
+                    <div class="question-category" id="questionCategory"></div>
+                    <div class="question-difficulty" id="questionDifficulty"></div>
+                </div>
+                
+                <div class="question-content">
+                    <h2 id="questionText" class="question-text"></h2>
+                    <div id="questionImage" class="question-image hidden"></div>
+                </div>
+                
+                <div class="answers-container" id="answersContainer">
+                    <!-- Answer options will be populated here -->
+                </div>
+                
+                <div class="question-actions">
+                    <button id="hintBtn" class="hint-btn">💡 Hint</button>
+                    <div class="navigation-buttons">
+                        <button id="prevBtn" class="nav-btn" disabled>← Previous</button>
+                        <button id="nextBtn" class="nav-btn" disabled>Next →</button>
+                    </div>
+                </div>
+                
+                <div id="hintContainer" class="hint-container hidden">
+                    <div class="hint-content">
+                        <span class="hint-icon">💡</span>
+                        <span id="hintText"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen hidden">
+            <div class="results-content">
+                <div class="results-header">
+                    <div class="score-circle">
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                        <div class="score-label">Score</div>
+                    </div>
+                    <div class="results-info">
+                        <h2 id="resultsTitle">Quiz Complete!</h2>
+                        <div class="results-stats">
+                            <div class="stat-item">
+                                <span class="stat-value" id="finalScore">0</span>
+                                <span class="stat-label">Points</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="correctAnswers">0</span>
+                                <span class="stat-label">Correct</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="totalTime">00:00</span>
+                                <span class="stat-label">Time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="performance-message" id="performanceMessage"></div>
+                
+                <div class="results-actions">
+                    <button id="reviewBtn" class="review-btn">📋 Review Answers</button>
+                    <button id="retakeBtn" class="retake-btn">🔄 Retake Quiz</button>
+                    <button id="shareBtn" class="share-btn">📤 Share Results</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="reviewScreen" class="screen hidden">
+            <div class="review-content">
+                <div class="review-header">
+                    <h2>📋 Answer Review</h2>
+                    <button id="backToResultsBtn" class="back-btn">← Back to Results</button>
+                </div>
+                
+                <div id="reviewContainer" class="review-container">
+                    <!-- Review items will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div id="shareModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Share Your Results</h2>
+            <div class="share-content">
+                <div class="share-preview">
+                    <p>I just scored <strong id="shareScore">0</strong> points on the Interactive Quiz! 🎉</p>
+                    <p>Think you can beat my score? Try it yourself!</p>
+                </div>
+                <div class="share-buttons">
+                    <button class="share-btn-social facebook" data-platform="facebook">
+                        📘 Facebook
+                    </button>
+                    <button class="share-btn-social twitter" data-platform="twitter">
+                        🐦 Twitter
+                    </button>
+                    <button class="share-btn-social linkedin" data-platform="linkedin">
+                        💼 LinkedIn
+                    </button>
+                    <button class="share-btn-social copy" data-platform="copy">
+                        📋 Copy Link
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

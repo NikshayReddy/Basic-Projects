@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Real-time Messaging</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <h1>Welcome to ChatApp</h1>
+            <form id="loginForm">
+                <input type="text" id="usernameInput" placeholder="Enter your username" required>
+                <button type="submit">Join Chat</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="chatInterface" class="chat-interface hidden">
+        <div class="chat-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <span id="userInitial"></span>
+                    </div>
+                    <div class="user-details">
+                        <span id="currentUsername"></span>
+                        <span class="status online">Online</span>
+                    </div>
+                </div>
+                
+                <div class="rooms-section">
+                    <div class="section-header">
+                        <h3>Chat Rooms</h3>
+                        <button id="createRoomBtn" class="create-btn">+</button>
+                    </div>
+                    <div id="roomsList" class="rooms-list">
+                        <!-- Rooms will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="online-users">
+                    <h3>Online Users</h3>
+                    <div id="usersList" class="users-list">
+                        <!-- Online users will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <div class="chat-header">
+                    <h2 id="currentRoomName">Select a room to start chatting</h2>
+                    <div class="chat-actions">
+                        <button id="leaveRoomBtn" class="leave-btn hidden">Leave Room</button>
+                        <button id="logoutBtn" class="logout-btn">Logout</button>
+                    </div>
+                </div>
+                
+                <div id="messagesContainer" class="messages-container">
+                    <div class="welcome-message">
+                        <h3>Welcome to ChatApp!</h3>
+                        <p>Select a room from the sidebar to start chatting with other users.</p>
+                    </div>
+                </div>
+                
+                <div id="messageInputArea" class="message-input-area hidden">
+                    <form id="messageForm">
+                        <div class="input-container">
+                            <input type="text" id="messageInput" placeholder="Type your message..." disabled>
+                            <button type="submit" id="sendBtn" disabled>Send</button>
+                        </div>
+                        <div class="formatting-options">
+                            <button type="button" class="format-btn" data-format="bold">B</button>
+                            <button type="button" class="format-btn" data-format="italic">I</button>
+                            <button type="button" class="format-btn" data-format="link">🔗</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Room Modal -->
+    <div id="createRoomModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Room</h2>
+            <form id="createRoomForm">
+                <input type="text" id="roomNameInput" placeholder="Room name" required>
+                <textarea id="roomDescInput" placeholder="Room description (optional)"></textarea>
+                <button type="submit">Create Room</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

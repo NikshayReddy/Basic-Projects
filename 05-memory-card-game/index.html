@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Card Game - Test Your Memory</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1>🧠 Memory Card Game</h1>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Moves:</span>
+                    <span id="movesCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Time:</span>
+                    <span id="timer">00:00</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Controls -->
+        <div class="game-controls">
+            <div class="difficulty-selector">
+                <label for="difficultySelect">Difficulty:</label>
+                <select id="difficultySelect">
+                    <option value="easy">Easy (4x4)</option>
+                    <option value="medium">Medium (4x6)</option>
+                    <option value="hard">Hard (6x6)</option>
+                </select>
+            </div>
+            <button id="newGameBtn" class="new-game-btn">🎮 New Game</button>
+            <button id="pauseBtn" class="pause-btn">⏸️ Pause</button>
+        </div>
+
+        <!-- Game Board -->
+        <div class="game-board-container">
+            <div id="gameBoard" class="game-board">
+                <!-- Cards will be generated here -->
+            </div>
+        </div>
+
+        <!-- Game Over Modal -->
+        <div id="gameOverModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎉 Congratulations!</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="celebration-icon">🏆</div>
+                    <p>You've successfully matched all pairs!</p>
+                    <div class="final-stats">
+                        <div class="final-stat">
+                            <span class="final-label">Total Moves:</span>
+                            <span id="finalMoves">0</span>
+                        </div>
+                        <div class="final-stat">
+                            <span class="final-label">Time Taken:</span>
+                            <span id="finalTime">00:00</span>
+                        </div>
+                        <div class="final-stat">
+                            <span class="final-label">Final Score:</span>
+                            <span id="finalScore">0</span>
+                        </div>
+                        <div class="final-stat">
+                            <span class="final-label">Performance:</span>
+                            <span id="performance">Great!</span>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="playAgainBtn" class="play-again-btn">🎮 Play Again</button>
+                        <button id="shareScoreBtn" class="share-btn">📤 Share Score</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pause Modal -->
+        <div id="pauseModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>⏸️ Game Paused</h2>
+                </div>
+                <div class="modal-body">
+                    <p>Take a break! Your progress is saved.</p>
+                    <div class="modal-actions">
+                        <button id="resumeBtn" class="resume-btn">▶️ Resume</button>
+                        <button id="restartBtn" class="restart-btn">🔄 Restart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <h3>How to Play:</h3>
+            <ul>
+                <li>Click on cards to flip them and reveal the hidden images</li>
+                <li>Find matching pairs by remembering card positions</li>
+                <li>Match all pairs to win the game</li>
+                <li>Try to complete the game in fewer moves for a higher score</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

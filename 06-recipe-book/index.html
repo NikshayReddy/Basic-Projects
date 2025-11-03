@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book - Your Digital Cookbook</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">👨‍🍳 Recipe Book</h1>
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Search recipes or ingredients...">
+                        <button id="searchBtn">🔍</button>
+                    </div>
+                    <button id="addRecipeBtn" class="add-recipe-btn">➕ Add Recipe</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3>Filter Recipes</h3>
+                    <div class="filter-group">
+                        <label for="categoryFilter">Category:</label>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="dessert">Dessert</option>
+                            <option value="snack">Snack</option>
+                            <option value="beverage">Beverage</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="difficultyFilter">Difficulty:</label>
+                        <select id="difficultyFilter">
+                            <option value="all">All Levels</option>
+                            <option value="easy">Easy</option>
+                            <option value="medium">Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="timeFilter">Cooking Time:</label>
+                        <select id="timeFilter">
+                            <option value="all">Any Time</option>
+                            <option value="quick">Under 30 min</option>
+                            <option value="medium">30-60 min</option>
+                            <option value="long">Over 60 min</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h3>Recipe Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Recipes:</span>
+                        <span id="totalRecipes">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Categories:</span>
+                        <span id="totalCategories">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Favorites:</span>
+                        <span id="totalFavorites">0</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Recipe Grid -->
+            <section class="recipe-section">
+                <div class="section-header">
+                    <h2 id="sectionTitle">All Recipes</h2>
+                    <div class="view-controls">
+                        <button id="gridViewBtn" class="view-btn active">⊞ Grid</button>
+                        <button id="listViewBtn" class="view-btn">☰ List</button>
+                    </div>
+                </div>
+                
+                <div id="recipesContainer" class="recipes-container grid-view">
+                    <!-- Recipes will be populated here -->
+                </div>
+
+                <div id="noRecipesMessage" class="no-recipes hidden">
+                    <div class="no-recipes-icon">📝</div>
+                    <h3>No Recipes Found</h3>
+                    <p>Start building your recipe collection by adding your first recipe!</p>
+                    <button class="add-first-recipe-btn">➕ Add Your First Recipe</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Add/Edit Recipe Modal -->
+        <div id="recipeModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add New Recipe</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <form id="recipeForm" class="recipe-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeName">Recipe Name *</label>
+                            <input type="text" id="recipeName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="recipeCategory">Category *</label>
+                            <select id="recipeCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="breakfast">Breakfast</option>
+                                <option value="lunch">Lunch</option>
+                                <option value="dinner">Dinner</option>
+                                <option value="dessert">Dessert</option>
+                                <option value="snack">Snack</option>
+                                <option value="beverage">Beverage</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="recipeDifficulty">Difficulty *</label>
+                            <select id="recipeDifficulty" required>
+                                <option value="">Select Difficulty</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="cookingTime">Cooking Time (minutes) *</label>
+                            <input type="number" id="cookingTime" min="1" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeImage">Recipe Image URL</label>
+                        <input type="url" id="recipeImage" placeholder="https://example.com/image.jpg">
+                        <small>Enter a web URL for the recipe image</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeDescription">Description</label>
+                        <textarea id="recipeDescription" rows="3" placeholder="Brief description of the recipe..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeIngredients">Ingredients *</label>
+                        <textarea id="recipeIngredients" rows="6" required 
+                                  placeholder="Enter each ingredient on a new line:&#10;• 2 cups flour&#10;• 1 tsp salt&#10;• 3 eggs"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipeInstructions">Instructions *</label>
+                        <textarea id="recipeInstructions" rows="8" required 
+                                  placeholder="Enter each step on a new line:&#10;1. Preheat oven to 350°F&#10;2. Mix dry ingredients&#10;3. Add wet ingredients"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancelBtn" class="cancel-btn">Cancel</button>
+                        <button type="submit" class="save-btn">Save Recipe</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recipe Detail Modal -->
+        <div id="recipeDetailModal" class="modal">
+            <div class="modal-content recipe-detail">
+                <div class="modal-header">
+                    <h2 id="detailRecipeName">Recipe Name</h2>
+                    <div class="detail-actions">
+                        <button id="favoriteBtn" class="favorite-btn">♡</button>
+                        <button id="editRecipeBtn" class="edit-btn">✏️</button>
+                        <button id="deleteRecipeBtn" class="delete-btn">🗑️</button>
+                        <span class="close">&times;</span>
+                    </div>
+                </div>
+                <div class="recipe-detail-content">
+                    <div class="recipe-image-container">
+                        <img id="detailRecipeImage" src="" alt="Recipe Image">
+                    </div>
+                    <div class="recipe-info">
+                        <div class="recipe-meta">
+                            <span class="recipe-category" id="detailCategory"></span>
+                            <span class="recipe-difficulty" id="detailDifficulty"></span>
+                            <span class="recipe-time" id="detailTime"></span>
+                        </div>
+                        <div class="recipe-description" id="detailDescription"></div>
+                        
+                        <div class="recipe-section">
+                            <h3>🥘 Ingredients</h3>
+                            <ul id="detailIngredients"></ul>
+                        </div>
+                        
+                        <div class="recipe-section">
+                            <h3>👨‍🍳 Instructions</h3>
+                            <ol id="detailInstructions"></ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

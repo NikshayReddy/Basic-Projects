@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Map - Explore Locations</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo">🗺️ Interactive Map</h1>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search locations...">
+                    <button id="searchBtn">🔍</button>
+                </div>
+                <button id="locateBtn" class="locate-btn">📍 My Location</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Locations</h2>
+                    <div class="filter-container">
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="restaurant">Restaurants</option>
+                            <option value="park">Parks</option>
+                            <option value="museum">Museums</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="landmark">Landmarks</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="locations-list" id="locationsList">
+                    <!-- Locations will be populated here -->
+                </div>
+            </div>
+
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="map"></div>
+                
+                <!-- Map Controls -->
+                <div class="map-controls">
+                    <button id="zoomInBtn" class="control-btn">+</button>
+                    <button id="zoomOutBtn" class="control-btn">-</button>
+                    <button id="resetViewBtn" class="control-btn">🏠</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Detail Modal -->
+        <div id="locationModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="locationDetail">
+                    <!-- Location details will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator hidden">
+            <div class="spinner"></div>
+            <p>Loading map...</p>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
